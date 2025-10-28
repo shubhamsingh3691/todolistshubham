@@ -292,7 +292,7 @@ form button {
     overflow-wrap: anywhere;
 }
 
-.check-btn, .delete-btn {
+.check-btn, .delete-btn, .edit-btn, .status-btn {
     font-size: 19px;
     cursor: pointer;
     width: 2em;
@@ -305,10 +305,21 @@ form button {
     padding: 0rem 0.5rem;
 }
 
-.fa-trash, .fa-check { 
+.fa-trash, .fa-trash-alt, .fa-check, .fa-edit, .fa-pause { 
     pointer-events: none;
 }
 
+.edit-input {
+    flex: 1;
+    padding: 0.5rem;
+    font-size: 1.2rem;
+    border: 2px solid currentColor;
+    border-radius: 5px;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    outline: none;
+}
 
 .completed {
     transition: 0.2s;
@@ -320,6 +331,138 @@ form button {
     transition: 0.5s;
     transform: translateY(45rem) rotateZ(45deg);
     opacity: 0;
+}
+
+/* Task History Section */
+#task-history {
+    width: 100%;
+    max-width: 1200px;
+    margin: 2rem 1rem;
+    padding: 1rem;
+}
+
+.history-title {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: 0.1rem;
+}
+
+.history-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.history-category {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 1rem;
+    min-height: 200px;
+}
+
+.light .history-category {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.standard .history-category {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.darker .history-category {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.category-title {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid currentColor;
+    text-align: center;
+    font-weight: bold;
+}
+
+.completed-category {
+    color: #4caf50;
+}
+
+.ongoing-category {
+    color: #2196f3;
+}
+
+.onhold-category {
+    color: #ff9800;
+}
+
+.history-list {
+    list-style: none;
+    min-height: 100px;
+}
+
+.history-item {
+    margin: 0.5rem 0;
+    padding: 0.75rem;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    transition: background-color 200ms ease;
+}
+
+.history-item:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.history-item-text {
+    flex: 1;
+    padding-right: 0.5rem;
+    word-wrap: break-word;
+}
+
+.history-item-actions {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.category-btn, .permanent-delete-history-btn {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    transition: all 200ms ease;
+}
+
+.permanent-delete-history-btn {
+    width: auto;
+    height: auto;
+}
+
+.category-btn:hover, .permanent-delete-history-btn:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+.empty-category {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 1rem;
+    font-style: italic;
+}
+
+.light .empty-category {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+.light .history-item {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.light .history-item:hover {
+    background-color: rgba(0, 0, 0, 0.15);
 }
 
 /* Responsive design */
@@ -375,5 +518,17 @@ form button {
     }
     form > button.light-button {
         box-shadow: 0 0 5px lightgray;
+    }
+
+    .history-categories {
+        grid-template-columns: 1fr;
+    }
+
+    .history-title {
+        font-size: 1.5rem;
+    }
+
+    .category-title {
+        font-size: 1.1rem;
     }
 }
